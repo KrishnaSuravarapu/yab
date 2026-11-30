@@ -361,7 +361,10 @@ final class SiteItems: ObservableObject {
                 let tip = ["work": "\(name) is on it", "hand": "\(name) needs you", "done": "Done"][face]
                 tell(tab, followed.key, face, tip: tip)
             }
-            if face != "work", face != "hand" { self.followed[id] = nil }
+            // A task that ended can start again (a follow-up in its chat, a
+            // subagent's report, a queued message): followed until it or
+            // its tab is gone, so the face goes back to work, not a stale tick.
+            if session == nil { self.followed[id] = nil }
         }
         if followed.isEmpty { watching = nil }
     }
