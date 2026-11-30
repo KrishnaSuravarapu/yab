@@ -335,6 +335,9 @@ final class SiteItems: ObservableObject {
     private var watching: AnyCancellable?
 
     private func follow(_ id: String, tab: Tab, key: String) {
+        // One task a thing: a new one takes the button from the last, so
+        // a follow-up in an older chat can't paint over the newer task's face.
+        followed = followed.filter { $0.value.tab != tab.id || $0.value.key != key }
         followed[id] = Followed(tab: tab.id, key: key, said: nil)
         if watching == nil {
             watching = Agents.shared.objectWillChange.receive(on: DispatchQueue.main).sink { [weak self] _ in self?.update() }
