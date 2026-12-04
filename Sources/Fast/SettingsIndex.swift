@@ -365,7 +365,8 @@ struct SettingsItem: Identifiable, Hashable {
         SettingsItem(id: "meetings", page: .tabs, title: "Your next meeting on a pinned calendar",
                      words: "meeting calendar google meet zoom teams join countdown event arc live calendar control command j"),
         SettingsItem(id: "meetings-pin-joins", page: .tabs, title: "Click a pinned calendar to join",
-                     words: "meeting calendar pin click join auto open zoom meet teams countdown now accidental redirect"),
+                     words: "meeting calendar pin click join auto open zoom meet teams countdown now accidental redirect",
+                     within: "meetings", shown: { _ in Meetings.shared.wanted }),
 
         // Extensions
         SettingsItem(id: "add-extension", page: .extensions, title: "Add an extension",
